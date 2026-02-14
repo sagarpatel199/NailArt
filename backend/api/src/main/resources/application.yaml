@@ -1,0 +1,44 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/nail   # or nailapp, but must match your DB
+    username: nail
+    password: nailpass
+
+  flyway:
+    enabled: true
+    # If url/user/password are same as datasource, you can actually omit them,
+    # but leaving them is fine too:
+    url: jdbc:postgresql://localhost:5432/nail   # keep in sync with datasource
+    user: nail
+    password: nailpass
+    locations: classpath:db/migration
+
+  jpa:
+    hibernate:
+      ddl-auto: validate   # ✅ recommended once Flyway is handling schema
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc.time_zone: UTC   # ✅ store timestamps consistently in UTC
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+logging:
+  level:
+    root: INFO
+  file:
+    name: logs/nailapp.log
+
+server:
+  port: 8080
+  tomcat:
+    accesslog:
+      enabled: true
+      directory: logs
+      pattern: '%t %a "%r" %s %b %D'
+      prefix: access_log
+      suffix: .log
+
+studio:
+  timezone: America/Los_Angeles   # or your local timezone (e.g. America/New_York)

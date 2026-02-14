@@ -1,0 +1,16 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:16
+    container_name: nail_db
+    environment:
+      POSTGRES_USER: nail
+      POSTGRES_PASSWORD: nailpass
+      POSTGRES_DB: nail
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+volumes:
+  pg_data:
